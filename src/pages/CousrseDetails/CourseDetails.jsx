@@ -5,7 +5,7 @@ import {
     fetchCourseById,
     clearCurrentCourse,
 } from "../../store/slices/coursesSlice";
-import { enrollCourseAsync, clearSuccess } from "../../store/slices/enrollmentSlice";
+import { enrollCourseAsync, clearSuccess,fetchMyEnrollments } from "../../store/slices/enrollmentSlice";
 import { getMeAsync } from "../../store/slices/authSlice";
 
 export default function CourseDetails() {
@@ -22,6 +22,12 @@ export default function CourseDetails() {
         dispatch(fetchCourseById(id));
         return () => dispatch(clearCurrentCourse());
     }, [id, dispatch]);
+
+       useEffect(() => {
+        if (token) {
+            dispatch(fetchMyEnrollments());
+        }
+    }, [token, dispatch]);
 
     // Load user if token exists but user is not loaded
     useEffect(() => {
@@ -133,16 +139,17 @@ export default function CourseDetails() {
                                 <div className="alert alert-success">
                                     <span>{success}</span>
                                 </div>
+                            )  : alreadyEnrolled ? (
+                                <button onClick={() => navigate('/student')} className="btn btn-outline gap-2">
+                                    Go to Dashboard
+                                </button>
                             ) : enrollError ? (
                                 <div className="alert alert-error">
                                     <span>{enrollError}</span>
                                 </div>
-                            ) : alreadyEnrolled ? (
-                                <button onClick={() => navigate('/student')} className="btn btn-outline gap-2">
-                                    Go to Dashboard
-                                </button>
                             ) : (
-                                <button onClick={handleEnroll} disabled={enrolling} className="btn btn-primary gap-2">
+                                <button onClick={handleEnroll} disabled={enrolling} className="btn 
+                                btn-primary gap-2">
                                     {enrolling ? (
                                         <>
                                             <span className="loading loading-spinner"></span>
