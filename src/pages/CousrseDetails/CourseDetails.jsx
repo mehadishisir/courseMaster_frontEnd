@@ -41,6 +41,8 @@ export default function CourseDetails() {
     const cannotEnroll = isAdmin || isCreator;
 
     const alreadyEnrolled = !!myEnrollments?.find((e) => e.course?._id === id);
+    console.log("Already Enrolled:",  myEnrollments);
+    console.log("current url id:", id);
 
     const handleEnroll = async () => {
         // if user object not present but token exists, attempt to fetch profile
