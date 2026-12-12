@@ -656,6 +656,12 @@ function QuizInterface({ quiz, courseId, lessonId, enrollment, onComplete }) {
             setLoading(false);
         }
     };
+    const handleRetakeInit = () => {
+        setAnswers({});
+        setPreviousSubmission(null); 
+        setSubmitted(false); 
+        setError(null); 
+    };
 
     if (loadingPrevious) {
         return (
@@ -805,9 +811,9 @@ function QuizInterface({ quiz, courseId, lessonId, enrollment, onComplete }) {
                     </div>
                 )}
 
-                <button
-                    onClick={handleSubmit}
-                    disabled={loading || Object.keys(answers).length !== quiz.length}
+                                <button
+                    onClick={previousSubmission ? handleRetakeInit : handleSubmit}
+                    disabled={loading || (!previousSubmission && Object.keys(answers).length !== quiz.length)}
                     className="btn btn-primary btn-sm sm:btn-md mt-4 sm:mt-6 w-full"
                 >
                     {loading ? (
